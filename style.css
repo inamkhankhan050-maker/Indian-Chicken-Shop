@@ -410,14 +410,14 @@ body.cart-open{overflow:hidden}
 .category-breadcrumb{display:flex;align-items:center;gap:9px;color:#849087;font-size:.8rem;font-weight:700}
 .category-breadcrumb a{color:#718078;text-decoration:none}
 .category-breadcrumb a:hover{color:#08785a}
-.category-page-title h1{margin:10px 0 0;color:#173e31;font:800 clamp(1.8rem,4vw,2.4rem)/1.15 Manrope,Arial,sans-serif}
+.category-page-title h1,.category-page-title h2{margin:10px 0 0;color:#173e31;font:800 clamp(1.8rem,4vw,2.4rem)/1.15 Manrope,Arial,sans-serif}
 body.category-page-mode main{min-height:58vh;background:#fff}
 body.category-page-mode main>section:not(#category-page-title){padding-top:20px}
 body.category-page-mode #shop .section-head{margin-top:0}
 #shop .filters{display:none!important}
 @media(max-width:600px){
   .category-page-title{padding:18px 0 0}
-  .category-page-title h1{margin-top:7px}
+  .category-page-title h1,.category-page-title h2{margin-top:7px}
   body.category-page-mode main>section:not(#category-page-title){padding-top:14px}
 }
 
