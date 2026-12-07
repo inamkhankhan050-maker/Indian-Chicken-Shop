@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://indian-chicken-shop.vercel.app/sitemap.xml
+Sitemap: https://www.indianchickenshop.com/sitemap.xml

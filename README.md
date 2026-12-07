@@ -2,7 +2,7 @@
 
 A responsive online storefront for Indian Chicken Shop in Ghaziabad. Customers can browse fresh chicken cuts, kababs, fish and mutton, review product options and start an order through WhatsApp.
 
-**Live website:** [indian-chicken-shop.vercel.app](https://indian-chicken-shop.vercel.app/)
+**Live website:** [www.indianchickenshop.com](https://www.indianchickenshop.com/)
 
 ## Highlights
 
