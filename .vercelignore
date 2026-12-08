@@ -1,0 +1,7 @@
+.github
+*.sql
+*.env
+.env*
+*.bak
+*.zip
+README.md
