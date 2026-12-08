@@ -35,7 +35,7 @@ img{display:block;max-width:100%}
 .btn:hover{transform:translateY(-1px)}
 .btn.dark{background:var(--ink);color:var(--cream)}
 .btn.sm{padding:8px 14px;font-size:13px}
-@media(max-width:640px){.links .hide-m{display:none}.links{gap:12px}}
+@media(max-width:640px){.links .hide-m{display:none}.links{gap:8px}.links .btn.dark{display:none}.brand{font-size:14px}}
 /* hero scene */
 .scene{height:340vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -136,8 +136,12 @@ footer{background:var(--brown);color:#EADFCB;padding:clamp(60px,8vw,100px) clamp
   <a class="brand" href="/"><img src="/assets/logo.png" alt="Indian Chicken Shop logo" width="34" height="34">Indian Chicken Shop <i></i></a>
   <nav class="links" aria-label="Egg page">
     <a class="hide-m" href="/">Home</a>
-    <a class="hide-m" href="#shop">Our eggs</a>
-    <a class="hide-m" href="#delivery">Delivery</a>
+    <a class="hide-m" href="/?category=chicken">Chicken</a>
+    <a class="hide-m" href="/?category=kabab">Kabab</a>
+    <a class="hide-m" href="/?category=fish">Fish</a>
+    <a class="hide-m" href="/?category=mutton">Mutton</a>
+    <a class="hide-m" href="#shop" style="color:var(--ink);font-weight:600">Eggs</a>
+    <a class="btn sm" href="/?cart=open" aria-label="Open cart">🛒 Cart <b id="navCount" style="background:var(--ink);color:var(--cream);border-radius:999px;padding:1px 7px;font-size:12px">0</b></a>
     <a class="btn dark sm" href="#shop">Order eggs →</a>
   </nav>
 </header>
@@ -183,7 +187,7 @@ footer{background:var(--brown);color:#EADFCB;padding:clamp(60px,8vw,100px) clamp
 <section class="sec" id="shop" aria-label="Buy eggs">
   <div class="lead">
     <h2>Take a tray.<br>Or two.</h2>
-    <p>Pick white, brown or desi, choose 6, 12 or 30 eggs, and send the order on WhatsApp. We confirm and deliver.</p>
+    <p>Pick white, brown or desi, choose 6, 12 or 30 eggs and add to your cart. Same cart as chicken, fish and mutton, one WhatsApp order.</p>
   </div>
   <div class="grid" id="grid"></div>
   <div class="info" id="delivery">
@@ -195,8 +199,8 @@ footer{background:var(--brown);color:#EADFCB;padding:clamp(60px,8vw,100px) clamp
 </main>
 
 <div class="bar" id="bar" role="region" aria-label="Your egg order">
-  <div class="t"><b id="barTotal">₹0</b><span id="barItems">0 trays</span> · <button class="clr" id="clr" type="button">Clear</button></div>
-  <a id="wa" href="https://wa.me/918512875859" target="_blank" rel="noopener">Order on WhatsApp</a>
+  <div class="t"><b id="barTotal">₹0</b><span id="barItems">0 items in cart</span></div>
+  <a id="wa" href="/?cart=open">View cart &amp; order →</a>
 </div>
 
 <footer>
@@ -250,7 +254,9 @@ addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});addEve
 // shop
 const BASE={6:100,12:150,30:300};
 const TYPES=[{id:'white',name:'White Eggs',add:0,img:'tray-white'},{id:'brown',name:'Brown Eggs',add:20,img:'tray-brown'},{id:'desi',name:'Desi Eggs',add:30,img:'tray-desi'}];
-const cart={};const sel={};
+const KEY='ics-shopping-cart-v1';const sel={};
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch{return[]}};
+const save=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}};
 const grid=document.getElementById('grid');
 TYPES.forEach(ty=>{
   sel[ty.id]=12;
@@ -260,26 +266,24 @@ TYPES.forEach(ty=>{
   <div class="packs">${[6,12,30].map(n=>`<button type="button" data-n="${n}" class="${n===12?'on':''}"><b>${n}</b>eggs</button>`).join('')}</div>
   <div class="buy"><div class="price">₹<span>${BASE[12]+ty.add}</span></div>
   <div class="step"><button type="button" data-d="-1" aria-label="Less">−</button><span>1</span><button type="button" data-d="1" aria-label="More">+</button></div>
-  <button class="add" type="button">Add</button></div></div>`;
+  <button class="add" type="button">Add to cart</button></div></div>`;
   let qty=1;const priceEl=c.querySelector('.price span'),qEl=c.querySelector('.step span'),addB=c.querySelector('.add');
   c.querySelectorAll('.packs button').forEach(b=>b.onclick=()=>{c.querySelectorAll('.packs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');sel[ty.id]=+b.dataset.n;priceEl.textContent=BASE[sel[ty.id]]+ty.add});
   c.querySelectorAll('.step button').forEach(b=>b.onclick=()=>{qty=Math.max(1,Math.min(20,qty+ +b.dataset.d));qEl.textContent=qty});
-  addB.onclick=()=>{const k=ty.id+'-'+sel[ty.id];cart[k]=(cart[k]||0)+qty;render();addB.textContent='Added ✓';addB.classList.add('done');setTimeout(()=>{addB.textContent='Add';addB.classList.remove('done')},1300)};
+  addB.onclick=()=>{const n=sel[ty.id];const name=ty.name+' – '+n+' eggs';const rows=load();const r=rows.find(x=>x.name===name&&x.unit==='tray');if(r)r.qty=Math.min(20,Number(r.qty)+qty);else rows.push({name,price:BASE[n]+ty.add,unit:'tray',qty});save(rows);render();addB.textContent='Added ✓';addB.classList.add('done');setTimeout(()=>{addB.textContent='Add to cart';addB.classList.remove('done')},1300)};
   grid.appendChild(c);
 });
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.card').forEach((c,i)=>{c.style.transitionDelay=i*90+'ms';io.observe(c)});
-const bar=document.getElementById('bar'),wa=document.getElementById('wa');
+const bar=document.getElementById('bar');
 function render(){
-  let total=0,trays=0;const lines=[];
-  for(const k in cart){const [id,n]=k.split('-');const ty=TYPES.find(t=>t.id===id);const unit=BASE[n]+ty.add;total+=unit*cart[k];trays+=cart[k];lines.push(`• ${ty.name} – ${n} eggs × ${cart[k]} = ₹${unit*cart[k]}`)}
-  document.getElementById('barTotal').textContent='₹'+total;
-  document.getElementById('barItems').textContent=trays+(trays===1?' tray':' trays');
-  bar.classList.toggle('show',trays>0);
-  const msg=`Hello Indian Chicken Shop, I want to order eggs:\n${lines.join('\n')}\nTotal: ₹${total}\n\nName:\nAddress:`;
-  wa.href='https://wa.me/918512875859?text='+encodeURIComponent(msg);
+  const rows=load();let total=0;rows.forEach(r=>{total+=Number(r.price)*Number(r.qty)});
+  document.getElementById('barTotal').textContent='₹'+Math.round(total);
+  document.getElementById('barItems').textContent=rows.length+(rows.length===1?' item':' items')+' in cart';
+  document.getElementById('navCount').textContent=rows.length;
+  bar.classList.toggle('show',rows.length>0);
 }
-document.getElementById('clr').onclick=()=>{for(const k in cart)delete cart[k];render()};
+addEventListener('storage',render);addEventListener('pageshow',render);render();
 })();
 </script>
 </body>
