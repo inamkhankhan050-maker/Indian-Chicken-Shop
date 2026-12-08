@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://www.indianchickenshop.com/assets/eggs/og-eggs.jpg">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" as="image" href="/assets/eggs/hen-walk.webp">
+<link rel="preload" as="image" href="/assets/eggs/hen-poster.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.indianchickenshop.com/"},{"@type":"ListItem","position":2,"name":"Eggs","item":"https://www.indianchickenshop.com/eggs/"}]}</script>
 <style>
 :root{--cream:#FBF6EC;--cream2:#F3EBDC;--ink:#2B1D12;--muted:#6E5D4E;--brown:#3A2716;--accent:#C2410C;--green:#25D366;--line:#E5DAC6}
@@ -62,6 +62,16 @@ img{display:block;max-width:100%}
  .hen.sit{right:6vw;width:62vw}
  .egg-laid{right:calc(6vw + 58vw*.38);width:12vw}
 }
+.vhero{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;padding:80px clamp(18px,6vw,90px) 20px;background:radial-gradient(ellipse at 72% 58%,#EFE6D2 0%,#E9DDC2 55%,#E2D3B4 100%)}
+.vcopy h1{font-size:clamp(44px,7.4vw,96px);line-height:.95;letter-spacing:-.045em;font-weight:700;opacity:0;transform:translateY(18px);animation:rise .9s .9s forwards}
+.vcopy p{margin:18px 0 22px;font-size:clamp(15px,1.4vw,17px);line-height:1.55;color:var(--muted);max-width:380px;opacity:0;animation:rise .9s 1.2s forwards}
+.vcopy .row{display:flex;gap:10px;flex-wrap:wrap;opacity:0;animation:rise .9s 1.4s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.vwrap{position:relative;justify-self:center;height:min(86vh,760px);aspect-ratio:720/1110}
+.vwrap video{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:radial-gradient(ellipse 60% 58% at 50% 54%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 60% 58% at 50% 54%,#000 55%,transparent 100%)}
+.replay{position:absolute;right:6%;bottom:6%;border:1px solid rgba(43,29,18,.25);background:rgba(251,246,236,.8);border-radius:999px;padding:7px 12px;font:inherit;font-size:12px;cursor:pointer;opacity:0;transition:opacity .4s}
+.replay.on{opacity:1}
+@media(max-width:760px){.vhero{grid-template-columns:1fr;padding-top:78px;gap:0;align-content:start}.vwrap{height:auto;width:100%;max-width:440px}.vcopy h1{font-size:clamp(42px,12vw,60px)}.vcopy p{margin:12px 0 16px}}
 /* white or brown */
 .split{height:260vh;position:relative;background:var(--cream)}
 .split .stage{display:grid;place-items:center}
@@ -147,20 +157,15 @@ footer{background:var(--brown);color:#EADFCB;padding:clamp(60px,8vw,100px) clamp
 </header>
 
 <main>
-<section class="scene" id="top" aria-label="Laid this morning">
-  <div class="stage">
-    <div class="copy" id="copy">
-      <h1>Laid this<br>morning.</h1>
-      <p>Fresh white, brown and desi eggs from Indian Chicken Shop, Vijay Nagar, Ghaziabad. Trays of 6, 12 and 30, delivered to your door.</p>
-      <div class="row"><a class="btn dark" href="#shop">Shop eggs →</a><a class="btn" href="#why">White or brown?</a></div>
-    </div>
-    <div class="ground">
-      <img class="nest" id="nest" src="/assets/eggs/nest.webp" alt="" aria-hidden="true">
-      <img class="egg-laid" id="eggLaid" src="/assets/eggs/egg-brown.webp" alt="A fresh brown egg in a straw nest">
-      <img class="hen sit" id="henSit" src="/assets/eggs/hen-sit.webp" alt="" aria-hidden="true">
-      <img class="hen walk" id="henWalk" src="/assets/eggs/hen-walk.webp" alt="A brown hen walking to her nest">
-    </div>
-    <div class="hint" id="hint">Scroll<b></b></div>
+<section class="vhero" id="top" aria-label="Laid this morning">
+  <div class="vcopy">
+    <h1>Laid this<br>morning.</h1>
+    <p>Fresh white, brown and desi eggs from Indian Chicken Shop, Vijay Nagar, Ghaziabad. Trays of 6, 12 and 30, delivered to your door.</p>
+    <div class="row"><a class="btn dark" href="#shop">Shop eggs →</a><a class="btn" href="#why">White or brown?</a></div>
+  </div>
+  <div class="vwrap">
+    <video id="henVid" src="/assets/eggs/hen-lays-eggs.mp4" poster="/assets/eggs/hen-poster.jpg" muted playsinline autoplay preload="auto" aria-label="A brown hen walks to her straw nest and lays a white egg and a brown egg"></video>
+    <button class="replay" id="replay" type="button" aria-label="Replay video">↻ Replay</button>
   </div>
 </section>
 
@@ -221,25 +226,7 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const seg=(p,a,b)=>clamp((p-a)/(b-a));
 const ease=t=>1-Math.pow(1-t,3);
 const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))};
-const scene=document.getElementById('top'),walk=document.getElementById('henWalk'),sit=document.getElementById('henSit'),nest=document.getElementById('nest'),egg=document.getElementById('eggLaid'),copy=document.getElementById('copy'),hint=document.getElementById('hint');
 const split=document.getElementById('why'),eW=document.getElementById('eW'),eB=document.getElementById('eB'),same=document.getElementById('same'),n1=document.getElementById('n1'),n2=document.getElementById('n2');
-function hero(p){
-  const nestBox=nest.getBoundingClientRect(),stageW=innerWidth,wW=walk.offsetWidth;
-  const target=nestBox.left+nestBox.width/2-wW*.62;
-  const t=ease(seg(p,0,.34));
-  const x=-wW*1.1+(target+wW*1.1)*t;
-  const bob=t<1?Math.sin(p*120)*4:0;
-  walk.style.transform=`translate(${x}px,${bob-nestBox.height*.18*seg(p,.3,.36)}px)`;
-  walk.style.opacity=p<.36?1:0;
-  const s=seg(p,.34,.40),leave=ease(seg(p,.62,.82));
-  sit.style.opacity=p<.34?0:(s*(1-seg(p,.74,.82)));
-  sit.style.transform=`translateX(${leave*stageW*.7}px)`;
-  nest.style.opacity=(p>.36&&p<.62)?0:1;
-  const e=seg(p,.6,.72);
-  egg.style.opacity=e;egg.style.transform=`scale(${.2+.8*ease(e)})`;
-  copy.classList.toggle('on',p>.18||reduce);
-  hint.style.opacity=p>.04?0:1;
-}
 function pair(p){
   const t=ease(seg(p,.15,.6));
   eW.style.left=(22+28*t)+'%';eB.style.left=(78-28*t)+'%';
@@ -248,7 +235,12 @@ function pair(p){
   same.style.opacity=seg(p,.55,.7);
   n1.style.opacity=n2.style.opacity=1-seg(p,.5,.6)+seg(p,.7,.8);
 }
-function tick(){if(!reduce){hero(prog(scene));pair(prog(split))}else{hero(1);}}
+const vid=document.getElementById('henVid'),rp=document.getElementById('replay');
+vid.addEventListener('ended',()=>rp.classList.add('on'));
+const again=()=>{rp.classList.remove('on');vid.currentTime=0;vid.play().catch(()=>{})};rp.onclick=again;
+let seen=true;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen){seen=true;if(vid.ended)again()}if(!e.isIntersecting)seen=false}),{threshold:.6}).observe(vid);
+vid.play().catch(()=>{});
+function tick(){if(!reduce)pair(prog(split))}
 addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});addEventListener('resize',tick);addEventListener('load',tick);tick();
 
 // shop
