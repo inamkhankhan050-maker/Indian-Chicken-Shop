@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "indian-chicken-shop.vercel.app" }],
+      "destination": "https://www.indianchickenshop.com/:path*",
+      "permanent": true
+    }
+  ]
+}
